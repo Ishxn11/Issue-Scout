@@ -12,17 +12,24 @@ store = InMemoryDocumentStore()
 store.write_documents([Document(content=f"{t}\n{b or ''}", meta={"title": t, "url": u})
                        for t, b, u in rows])
 retriever = InMemoryBM25Retriever(document_store=store)
-llm = OllamaChatGenerator(model="llama3.2", timeout=300)
+llm = OllamaChatGenerator(
+    model="llama3.2",
+    timeout=300,
+    generation_kwargs={"temperature": 0},
+)
 
 question = input("Ask about issues: ")
-docs = retriever.run(query=question, top_k=3)["documents"]
+docs = retriever.run(query=question, top_k=1)["documents"]
 
-context = "\n\n".join(d.content[:800] for d in docs)  # shortened to keep it fast
-prompt = f"""You are helping a developer. Below are GitHub issues.
-List each issue that mentions CSV or the question topic, with one line on its problem.
-If none are related, say so.
+context = "\n\n".join(
+    f"### Issue {d.meta['url'].split('/')[-1]}: {d.meta['title']}\n{d.content[:800]}"
+    for d in docs
+)
 
-ISSUES:
+prompt = f"""Answer the question in one or two sentences, using only the text below.
+Do not mention anything the question did not ask about.
+If the text doesn't answer it, reply only: I don't know.
+
 {context}
 
 Question: {question}"""
