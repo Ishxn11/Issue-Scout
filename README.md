@@ -1,4 +1,4 @@
-# GitHub Issue Helper
+# Issue Scout
 
 Loads open issues from the [dlt](https://github.com/dlt-hub/dlt) repository into DuckDB, then lets you list beginner-friendly ones, search them, and ask questions about them with a local AI model.
 
@@ -7,8 +7,8 @@ Loads open issues from the [dlt](https://github.com/dlt-hub/dlt) repository into
 Requires Python, Git and [Ollama](https://ollama.com). Commands are for Windows.
 
 ```
-git clone https://github.com/YOUR-USERNAME/github-issue-helper.git
-cd github-issue-helper
+git clone https://github.com/Ishxn11/issue-scout.git
+cd issue-scout
 python -m venv .venv
 .venv\Scripts\activate
 pip install "dlt[duckdb]" requests haystack-ai ollama-haystack
